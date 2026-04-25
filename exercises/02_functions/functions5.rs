@@ -1,0 +1,9 @@
+// TODO: 修复函数体，但不要改变函数签名。
+fn square(num: i32) -> i32 {
+    num * num;
+}
+
+fn main() {
+    let answer = square(3);
+    println!("3 的平方是 {answer}");
+}

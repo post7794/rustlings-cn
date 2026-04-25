@@ -1,0 +1,1082 @@
+format_version = 1
+
+welcome_message = """
+这是你第一次使用 Rustlings 吗？别担心，Rustlings 就是为初学者设计的！
+我们将教你很多关于 Rust 的知识，但在开始之前，这里有一些关于 Rustlings 运作方式的说明：
+
+1. Rustlings 的核心概念是让你通过解题来学习。这些练习通常包含一些编译错误
+   或逻辑错误，导致练习无法通过编译或测试。你的任务是找出所有错误并修复它们！
+2. 请确保在 `rustlings/` 目录下打开你的编辑器。Rustlings 会在进度条下方
+   显示当前练习的路径。在编辑器中打开练习文件，修复错误并保存文件。
+   Rustlings 会自动检测文件变化并重新运行练习。如果所有错误都已修复，
+   Rustlings 会提示你进入下一个练习。
+3. 如果你卡在某个练习上，输入 `h` 可以显示提示。
+4. 如果某个练习让你感到困惑，欢迎在 GitHub 上提交 issue！
+   (https://github.com/rust-lang/rustlings)。我们会查看每一个 issue，
+   有时候其他学习者也会看到，所以你们可以互相帮助！"""
+
+final_message = """
+我们希望你喜欢学习 Rust 的各个方面！
+如果你发现了任何问题，不要犹豫，请在 GitHub 上报告。
+你也可以贡献自己的练习来帮助更多的学习者！
+
+在报告问题或贡献代码之前，请阅读我们的指南：
+https://github.com/rust-lang/rustlings/blob/main/CONTRIBUTING.md"""
+
+# INTRO
+
+[[exercises]]
+name = "intro1"
+dir = "00_intro"
+test = false
+skip_check_unsolved = true
+hint = """
+输入 `n` 进入下一个练习。
+输入 `n` 后你可能需要按回车键。"""
+
+[[exercises]]
+name = "intro2"
+dir = "00_intro"
+test = false
+hint = """
+编译器告诉我们打印宏的名称写错了。
+它还给出了一个建议。"""
+
+# VARIABLES
+
+[[exercises]]
+name = "variables1"
+dir = "01_variables"
+test = false
+hint = """
+`main` 函数中的声明缺少一个关键字，在 Rust 中创建新的变量绑定时需要这个关键字。"""
+
+[[exercises]]
+name = "variables2"
+dir = "01_variables"
+test = false
+hint = """
+编译器的意思是，Rust 无法根据这里给出的信息推断变量绑定 `x` 的类型。
+
+如果你在 `main` 函数的第一行加上类型注解会怎样？
+
+如果你给 `x` 赋一个值会怎样？
+
+如果两个都做会怎样？
+
+`x` 应该是什么类型？
+
+如果 `x` 和 `10` 是同一类型呢？如果是不同类型呢？"""
+
+[[exercises]]
+name = "variables3"
+dir = "01_variables"
+test = false
+hint = """
+在这个练习中，我们在 `main` 函数中创建了一个变量绑定，并在下一行试图使用它，
+但我们还没有给它赋值。
+
+我们不能打印不存在的东西；试试给 `x` 赋一个值！
+
+这是一个在任何编程语言中都很容易犯的错误——好在 Rust 编译器帮我们捕获了它！"""
+
+[[exercises]]
+name = "variables4"
+dir = "01_variables"
+test = false
+hint = """
+在 Rust 中，变量绑定默认是不可变的。但在这里，我们试图给 `x` 重新赋一个不同的值！
+有一个关键字可以让变量绑定变为可变的。"""
+
+[[exercises]]
+name = "variables5"
+dir = "01_variables"
+test = false
+hint = """
+在 `variables4` 中我们已经学会了如何使用一个特殊关键字让不可变变量变为可变。
+但不幸的是，这对这个练习帮助不大，因为我们想给现有变量赋一个不同类型的值。
+有时候你可能也想复用已有的变量名，因为你只是在将值转换为不同的类型，就像这个练习中一样。
+
+幸运的是，Rust 有一个强大的解决方案：「遮蔽（Shadowing）」！
+你可以在书的「变量与可变性」一节中了解更多关于「遮蔽」的内容：
+https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing
+
+尝试使用这种技术来解决这个练习。"""
+
+[[exercises]]
+name = "variables6"
+dir = "01_variables"
+test = false
+hint = """
+我们已经了解了变量和可变性，但还有一种重要的变量类型：常量。
+
+常量总是不可变的。它们使用 `const` 关键字而不是 `let` 来声明。
+
+常量的类型必须始终标注。
+
+在书的「变量与可变性」一节的「常量」部分阅读更多关于常量以及变量和常量区别的内容：
+https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#constants"""
+
+# FUNCTIONS
+
+[[exercises]]
+name = "functions1"
+dir = "02_functions"
+test = false
+hint = """
+这个 `main` 函数调用了一个它期望存在的函数，但这个函数并不存在。它期望这个函数名为 `call_me`。
+它还期望这个函数不接受任何参数且不返回值。听起来很像 `main`，对吧？"""
+
+[[exercises]]
+name = "functions2"
+dir = "02_functions"
+test = false
+hint = """
+Rust 要求函数签名的所有部分都有类型注解，但 `call_me` 缺少 `num` 的类型注解。"""
+
+[[exercises]]
+name = "functions3"
+dir = "02_functions"
+test = false
+hint = """
+这次函数声明没问题，但我们调用函数的地方出了问题。"""
+
+[[exercises]]
+name = "functions4"
+dir = "02_functions"
+test = false
+hint = """
+错误信息指向了 `sale_price` 函数，说它在 `->` 后面期望一个类型。
+这就是函数返回类型应该写的位置。
+看看 `is_even` 函数的写法作为参考！"""
+
+[[exercises]]
+name = "functions5"
+dir = "02_functions"
+test = false
+hint = """
+这是一个非常常见的错误，只需删除一个字符就能修复。
+发生这个错误是因为 Rust 区分表达式和语句：
+表达式根据其操作数返回一个值，而语句只返回 `()` 类型，行为类似于 C/C++ 中的 `void`。
+
+我们想让 `square` 函数返回 `i32` 类型的值，但它返回的是 `()` 类型。
+
+有两种解决方案：
+1. 在 `num * num;` 之前加上 `return` 关键字
+2. 删除 `num * num` 后面的分号 `;`"""
+
+# IF
+
+[[exercises]]
+name = "if1"
+dir = "03_if"
+hint = """
+如果你愿意，可以一行搞定！
+
+其他语言中类似的写法：
+- C(++) 中：`a > b ? a : b`
+- Python 中：`a if a > b else b`
+
+记住在 Rust 中：
+- `if` 条件不需要用括号括起来
+- `if`/`else` 条件是表达式
+- 每个条件后面跟着一个 `{}` 块"""
+
+[[exercises]]
+name = "if2"
+dir = "03_if"
+hint = """
+关于第一个编译错误，在 Rust 中每个条件块必须返回相同的类型！
+
+要让测试通过，你需要几个条件来检查不同的输入值。阅读测试代码来了解它们的期望。"""
+
+[[exercises]]
+name = "if3"
+dir = "03_if"
+hint = """
+在 Rust 中，`if` 表达式的每个分支必须返回相同类型的值。
+确保所有分支的类型一致。"""
+
+# QUIZ 1
+
+[[exercises]]
+name = "quiz1"
+dir = "quizzes"
+hint = "这次没有提示 ;)"
+
+# PRIMITIVE TYPES
+
+[[exercises]]
+name = "primitive_types1"
+dir = "04_primitive_types"
+test = false
+hint = """
+在 Rust 中，可以使用 `!` 运算符对布尔值取反。
+例如：`!true == false`
+这对布尔变量也同样适用。"""
+
+[[exercises]]
+name = "primitive_types2"
+dir = "04_primitive_types"
+test = false
+hint = "这次没有提示 ;)"
+
+[[exercises]]
+name = "primitive_types3"
+dir = "04_primitive_types"
+test = false
+hint = """
+有一种简写方法可以用特定大小初始化数组，不需要你手动输入 100 个元素
+（当然如果你想的话也可以！）。
+
+例如，你可以这样做：
+```
+let array = ["Are we there yet?"; 100];
+```
+
+附加题：还有哪些东西能让 `a.len() >= 100` 返回 `true`？"""
+
+[[exercises]]
+name = "primitive_types4"
+dir = "04_primitive_types"
+hint = """
+看看书中「理解所有权 -> 切片 -> 其他切片」一节：
+https://doc.rust-lang.org/book/ch04-03-slices.html
+使用数组中你想要放入切片的元素的起始和结束（加一）索引。
+
+如果你好奇为什么 `assert_eq!` 的第一个参数没有加 `&` 引用符号
+（因为第二个参数是引用），可以看看 nomicon 的类型转换章节：
+https://doc.rust-lang.org/nomicon/coercions.html"""
+
+[[exercises]]
+name = "primitive_types5"
+dir = "04_primitive_types"
+test = false
+hint = """
+看看书中「数据类型 -> 元组类型」一节：
+https://doc.rust-lang.org/book/ch03-02-data-types.html#the-tuple-type
+特别是关于解构的部分（该节的倒数第二个示例）。
+
+你需要创建一个模式，将 `name` 和 `age` 绑定到元组的相应部分。"""
+
+[[exercises]]
+name = "primitive_types6"
+dir = "04_primitive_types"
+hint = """
+虽然你可以在这里对元组使用解构 `let`，但试试用索引来访问它，
+正如书中「数据类型 -> 元组类型」一节的最后一个示例所讲解的：
+https://doc.rust-lang.org/book/ch03-02-data-types.html#the-tuple-type
+现在，你的工具箱中又多了一件工具！"""
+
+# VECS
+
+[[exercises]]
+name = "vecs1"
+dir = "05_vecs"
+hint = """
+在 Rust 中，有两种方式定义向量。
+1. 一种是使用 `Vec::new()` 函数创建一个新向量，
+   然后用 `push()` 方法填充它。
+2. 另一种是使用 `vec![]` 宏，在方括号内定义元素。
+   当你确切知道初始值时，这种方式更简单。
+
+查看 Rust 书中的这一章节了解更多：
+https://doc.rust-lang.org/book/ch08-01-vectors.html"""
+
+[[exercises]]
+name = "vecs2"
+dir = "05_vecs"
+hint = """
+使用向量的 `.push()` 方法向其中添加新元素。"""
+
+# MOVE SEMANTICS
+
+[[exercises]]
+name = "move_semantics1"
+dir = "06_move_semantics"
+hint = """
+你应该在向向量添加元素的那行遇到了「cannot borrow `vec` as mutable,
+as it is not declared as mutable」错误，对吧？
+
+修复方法是在某处添加一个关键字，但不是在向向量 push 的那行（即报错的那行）。
+
+试试在调用 `fill_vec()` 之后访问 `vec0`，看看会发生什么！"""
+
+[[exercises]]
+name = "move_semantics2"
+dir = "06_move_semantics"
+hint = """
+第一次运行这个练习时，你会注意到一个关于「borrow of moved value」的错误。
+在 Rust 中，当一个参数被传递给函数且没有被显式返回时，你就不能再使用原来的变量了。
+我们称之为「移动」变量。当我们把 `vec0` 传给 `fill_vec` 时，它被「移动」到了 `vec1`，
+意味着我们不能再访问 `vec0` 了。
+
+你可以创建 `vec0` 中数据的另一个独立副本，然后把它传给 `fill_vec`。
+这在 Rust 中叫做克隆（cloning）。"""
+
+[[exercises]]
+name = "move_semantics3"
+dir = "06_move_semantics"
+hint = """
+这个练习和之前的不同之处在于，`fn fill_vec` 的第一行 `let mut vec = vec;` 不在了。
+你不需要把那行加回来，而是在某个位置添加 `mut`，将现有的不可变绑定改为可变绑定 :)"""
+
+[[exercises]]
+name = "move_semantics4"
+dir = "06_move_semantics"
+hint = """
+仔细思考每个可变引用的作用范围。
+在获取可变引用之后立即更新 `x` 的值是否有帮助？
+阅读书中「可变引用」一节了解更多：
+https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#mutable-references"""
+
+[[exercises]]
+name = "move_semantics5"
+dir = "06_move_semantics"
+test = false
+hint = """
+要找到答案，可以参考书中的「引用与借用」一节：
+https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html
+
+第一个问题是 `get_char` 获取了字符串的所有权。所以 `data` 被移动了，
+不能在 `string_uppercase` 中使用。`data` 首先被移动到 `get_char`，
+这意味着 `string_uppercase` 无法操作这些数据。
+
+修复这个问题后，`string_uppercase` 的函数签名也需要调整。"""
+
+# STRUCTS
+
+[[exercises]]
+name = "structs1"
+dir = "07_structs"
+hint = """
+Rust 不止一种结构体。实际上有三种，它们都用于将相关数据打包在一起。
+
+常规结构体：命名的相关数据字段集合。
+
+元组结构体：基本上就是具名元组。
+
+单元结构体：没有任何字段，在泛型中很有用。
+
+在这个练习中，你需要完成并实现这三种结构体。
+在书中阅读更多关于结构体的内容：
+https://doc.rust-lang.org/book/ch05-01-defining-structs.html"""
+
+[[exercises]]
+name = "structs2"
+dir = "07_structs"
+hint = """
+创建结构体实例很简单，只需给它的字段赋值即可。
+
+不过，在实例化结构体时有一些快捷写法。
+在书中查看更多内容：
+https://doc.rust-lang.org/book/ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax"""
+
+[[exercises]]
+name = "structs3"
+dir = "07_structs"
+hint = """
+方法和关联函数都在 `impl MyType {}` 块中声明。
+方法有 `self`、`&self` 或 `&mut self` 参数，其中 `self` 隐式地具有 impl 块的类型。
+关联函数没有 `self` 参数。
+
+在书中查看更多关于方法实现的内容：
+https://doc.rust-lang.org/book/ch05-03-method-syntax.html"""
+
+# ENUMS
+
+[[exercises]]
+name = "enums1"
+dir = "08_enums"
+test = false
+hint = "这次没有提示 ;)"
+
+[[exercises]]
+name = "enums2"
+dir = "08_enums"
+test = false
+hint = """
+你可以创建具有不同变体和不同类型的枚举，
+比如匿名结构体、结构体、单个字符串、元组、无数据等。"""
+
+[[exercises]]
+name = "enums3"
+dir = "08_enums"
+hint = """
+首先，定义枚举以使代码能够编译通过。
+
+然后，在 `process()` 中创建一个 match 表达式。
+
+注意，你需要在 match 表达式中解构某些消息变体来获取变体的值。"""
+
+# STRINGS
+
+[[exercises]]
+name = "strings1"
+dir = "09_strings"
+test = false
+hint = """
+`current_favorite_color` 函数目前返回的是一个具有 `'static` 生命周期的字符串切片。
+我们知道这一点是因为字符串的数据存在于我们的代码本身中——它不是来自文件、用户输入或其他程序——
+所以它会和我们的程序一样长久存在。
+
+但它仍然是一个字符串切片。有两种方式可以将字符串切片转换为 `String`：
+一种在书的字符串章节中有介绍，另一种使用 `From` 特征。"""
+
+[[exercises]]
+name = "strings2"
+dir = "09_strings"
+test = false
+hint = """
+是的，如果把 `word` 绑定的值改为字符串切片而不是 `String`，那就太简单了，不是吗？
+不过有一种方法只需在 `if` 语句中添加一个字符，就能将 `String` 强制转换为字符串切片。
+
+附注：如果你有兴趣了解这种引用转换是如何工作的，可以跳到书中智能指针章节提前阅读：
+https://doc.rust-lang.org/book/ch15-02-deref.html#implicit-deref-coercions-with-functions-and-methods"""
+
+[[exercises]]
+name = "strings3"
+dir = "09_strings"
+hint = """
+标准库中有很多有用的字符串方法。让我们尝试使用其中一些：
+https://doc.rust-lang.org/std/string/struct.String.html#method.trim
+
+对于 `compose_me` 方法：你可以使用 `format!` 宏，或者将字符串切片转换为拥有的字符串，
+然后就可以自由地扩展它了。
+
+对于 `replace_me` 方法，可以看看 `replace` 方法：
+https://doc.rust-lang.org/std/string/struct.String.html#method.replace"""
+
+[[exercises]]
+name = "strings4"
+dir = "09_strings"
+test = false
+hint = """
+在 `main` 函数中，将 `placeholder` 替换为 `string` 或 `string_slice`。
+
+例如：
+`placeholder("blue");`
+应该改为
+`string_slice("blue");`
+因为 "blue" 是 `&str`，不是 `String`。"""
+
+# MODULES
+
+[[exercises]]
+name = "modules1"
+dir = "10_modules"
+test = false
+hint = """
+在 Rust 中，默认一切都是私有的。但有一个关键字可以让东西变为公开的！"""
+
+[[exercises]]
+name = "modules2"
+dir = "10_modules"
+test = false
+hint = """
+`delicious_snacks` 模块试图呈现一个与其内部结构（`fruits` 和 `veggies` 模块
+以及相关常量）不同的外部接口。完成 `use` 语句以适配 `main` 中的使用方式，
+并找到两个常量都缺少的那个关键字。
+
+在书中了解更多：
+https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html#re-exporting-names-with-pub-use"""
+
+[[exercises]]
+name = "modules3"
+dir = "10_modules"
+test = false
+hint = """
+`UNIX_EPOCH` 和 `SystemTime` 声明在 `std::time` 模块中。
+添加一个 `use` 语句将它们引入作用域。你可以使用嵌套路径，只需一行就能引入这两个。"""
+
+# HASHMAPS
+
+[[exercises]]
+name = "hashmaps1"
+dir = "11_hashmaps"
+hint = """
+水果的数量应该至少为 5 个，且至少包含 3 种不同的水果。"""
+
+[[exercises]]
+name = "hashmaps2"
+dir = "11_hashmaps"
+hint = """
+使用 `HashMap` 的 `entry()` 和 `or_insert()` 方法来实现这个功能。
+
+在书中了解更多：
+https://doc.rust-lang.org/book/ch08-03-hash-maps.html#only-inserting-a-value-if-the-key-has-no-value"""
+
+[[exercises]]
+name = "hashmaps3"
+dir = "11_hashmaps"
+hint = """
+提示 1：使用 `HashMap` 的 `entry()` 和 `or_default()` 方法，
+        如果表中还没有某个队伍，就插入 `TeamScores` 的默认值。
+
+提示 2：如果某个键已经有条目，`entry()` 返回的值可以根据现有值进行更新。
+
+在书中了解更多：
+https://doc.rust-lang.org/book/ch08-03-hash-maps.html#updating-a-value-based-on-the-old-value"""
+
+# QUIZ 2
+
+[[exercises]]
+name = "quiz2"
+dir = "quizzes"
+hint = "`+` 运算符可以将 `String` 和 `&str` 拼接在一起。"
+
+# OPTIONS
+
+[[exercises]]
+name = "options1"
+dir = "12_options"
+hint = """
+`Option` 可以有 `Some` 值（包含内部值）或 `None` 值（没有内部值）。
+
+有多种方式可以获取内部值：你可以使用 `unwrap`，或使用模式匹配。
+`unwrap` 最简单，但如何安全地使用它，才不会在后面引发 panic 呢？"""
+
+[[exercises]]
+name = "options2"
+dir = "12_options"
+hint = """
+查看：
+
+- https://doc.rust-lang.org/rust-by-example/flow_control/if_let.html
+- https://doc.rust-lang.org/rust-by-example/flow_control/while_let.html
+
+记住 `Option` 可以在 if-let 和 while-let 语句中嵌套使用。
+
+例如：`if let Some(Some(x)) = y`
+
+也可以看看 `Option::flatten`"""
+
+[[exercises]]
+name = "options3"
+dir = "12_options"
+test = false
+hint = """
+编译器说在 `match` 语句中发生了部分移动。如何避免这个问题？编译器给出了需要的修正。
+
+按照编译器的建议做出修正后，阅读相关文档页面：
+https://doc.rust-lang.org/std/keyword.ref.html"""
+
+# ERROR HANDLING
+
+[[exercises]]
+name = "errors1"
+dir = "13_error_handling"
+hint = """
+`Ok` 和 `Err` 是 `Result` 的两个变体，所以测试的意思是
+`generate_nametag_text` 应该返回 `Result` 而不是 `Option`。
+
+要做出这个改变，你需要：
+  - 将函数签名中的返回类型更新为 `Result<String, String>`，
+    可以是 `Ok(String)` 或 `Err(String)` 变体
+  - 将函数体中当前返回 `Some(…)` 的地方改为返回 `Ok(…)`
+  - 将函数体中当前返回 `None` 的地方改为返回 `Err(错误信息)`"""
+
+[[exercises]]
+name = "errors2"
+dir = "13_error_handling"
+hint = """
+一种处理方式是在 `item_quantity.parse::<i32>()` 上使用 `match` 语句，
+处理 `Ok(something)` 和 `Err(something)` 的情况。
+
+不过这种模式在 Rust 中非常常见，所以有 `?` 运算符可以帮你做同样的事！
+
+查看「错误处理」章节的这一节：
+https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-the--operator"""
+
+[[exercises]]
+name = "errors3"
+dir = "13_error_handling"
+test = false
+hint = """
+如果其他函数可以返回 `Result`，为什么 `main` 不行呢？
+从 `main` 函数返回类似 `Result<(), ErrorType>` 是一个相当常见的约定。
+
+单元类型 `()` 是因为在成功结果方面确实不需要什么。"""
+
+[[exercises]]
+name = "errors4"
+dir = "13_error_handling"
+hint = """
+`PositiveNonzeroInteger::new` 目前总是创建一个新实例并返回 `Ok` 结果。
+但它应该做一些检查，如果检查失败就返回 `Err`，只有当检查确定一切都没问题时
+才返回 `Ok` :)"""
+
+[[exercises]]
+name = "errors5"
+dir = "13_error_handling"
+test = false
+hint = """
+`main` 函数中产生了两种不同的 `Result` 类型，通过 `?` 运算符进行传播。
+我们如何声明一个同时允许两者的 `main` 函数返回类型呢？
+
+在底层，`?` 运算符对错误值调用 `From::from` 将其转换为装箱的特征对象，
+即 `Box<dyn Error>`。这个装箱的特征对象是多态的，由于所有错误都实现了 `Error` 特征，
+我们可以在一个 `Box` 对象中捕获多种不同的错误。
+
+查看书的这一节：
+https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-the--operator
+
+阅读更多关于装箱错误的内容：
+https://doc.rust-lang.org/stable/rust-by-example/error/multiple_error_types/boxing_errors.html
+
+阅读更多关于在装箱错误中使用 `?` 运算符：
+https://doc.rust-lang.org/stable/rust-by-example/error/multiple_error_types/reenter_question_mark.html"""
+
+[[exercises]]
+name = "errors6"
+dir = "13_error_handling"
+hint = """
+这个练习使用了之前练习中 `PositiveNonzeroInteger` 的完整版本。
+
+在 `TODO` 要求你修改的那行下面，有一个使用 `Result` 上的 `map_err()` 方法
+将一种错误类型转换为另一种的示例。尝试对 `parse()` 的 `Result` 使用类似的方法。
+然后你可以使用 `?` 运算符提前返回。
+
+在 `std::result` 文档中阅读更多关于 `map_err()` 的内容：
+https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err"""
+
+# Generics
+
+[[exercises]]
+name = "generics1"
+dir = "14_generics"
+test = false
+hint = """
+Rust 中的向量利用泛型来创建任意类型的动态大小数组。
+如果向量 `numbers` 的类型是 `Vec<T>`，那么我们只能向其中推入类型为 `T` 的值。
+通过在推入之前使用 `into()`，我们让编译器将 `n1` 和 `n2` 转换为 `T`。
+但编译器还不知道 `T` 是什么，需要一个类型注解。
+
+`u8` 和 `i8` 都可以转换为 `i16`、`i32` 和 `i64`。为向量的泛型选择一个。"""
+
+[[exercises]]
+name = "generics2"
+dir = "14_generics"
+hint = """
+书中相关章节：
+https://doc.rust-lang.org/book/ch10-01-syntax.html#in-method-definitions"""
+
+# TRAITS
+
+[[exercises]]
+name = "traits1"
+dir = "15_traits"
+hint = """
+在书中了解更多关于特征的内容：
+https://doc.rust-lang.org/book/ch10-02-traits.html
+
+`+` 运算符可以将 `String` 和 `&str` 拼接在一起。"""
+
+[[exercises]]
+name = "traits2"
+dir = "15_traits"
+hint = """
+注意这个特征获取了 `self` 的所有权并返回 `Self`。
+
+虽然特征中 `append_bar` 的签名接受 `self` 作为参数，
+但实现中可以接受 `mut self`。这是可能的，因为值的所有权已经被转移了。"""
+
+[[exercises]]
+name = "traits3"
+dir = "15_traits"
+hint = """
+特征可以有函数的默认实现。实现了该特征的数据类型如果选择不自己实现该函数，
+就可以使用这些函数的默认版本。
+
+书中相关章节：
+https://doc.rust-lang.org/book/ch10-02-traits.html#default-implementations"""
+
+[[exercises]]
+name = "traits4"
+dir = "15_traits"
+hint = """
+你可以使用特征作为参数，而不是使用具体类型。试着把 `???` 替换为
+`impl [这里应该填什么?]`。
+
+书中相关章节：
+https://doc.rust-lang.org/book/ch10-02-traits.html#traits-as-parameters"""
+
+[[exercises]]
+name = "traits5"
+dir = "15_traits"
+hint = """
+要确保参数实现多个特征，使用 '+ 语法'。试着把 `???` 替换为
+'impl [这里应该填什么?] + [这里应该填什么?]'。
+
+书中相关章节：
+https://doc.rust-lang.org/book/ch10-02-traits.html#specifying-multiple-trait-bounds-with-the--syntax"""
+
+# QUIZ 3
+
+[[exercises]]
+name = "quiz3"
+dir = "quizzes"
+hint = """
+要找到这个挑战的最佳解决方案，你需要回忆关于特征的知识，特别是「特征约束语法」：
+https://doc.rust-lang.org/book/ch10-02-traits.html#trait-bound-syntax
+
+以下是如何为实现块指定特征约束的方式：
+`impl<T: Trait1 + Trait2 + …> for Foo<T> { … }`
+
+你可能需要这个：
+`use std::fmt::Display;`"""
+
+# LIFETIMES
+
+[[exercises]]
+name = "lifetimes1"
+dir = "16_lifetimes"
+hint = """
+让编译器引导你。如果需要帮助也可以查看书中内容：
+https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html"""
+
+[[exercises]]
+name = "lifetimes2"
+dir = "16_lifetimes"
+test = false
+hint = """
+记住泛型生命周期 `'a` 会获得等于 `x` 和 `y` 生命周期中较小者的具体生命周期。
+
+你至少可以采取两种方法来实现期望的结果，同时保留内部块：
+1. 将 `string2` 的声明移到和 `string1` 一样长的生命周期（`result` 是如何声明的？）
+2. 将 `println!` 移到内部块中"""
+
+[[exercises]]
+name = "lifetimes3"
+dir = "16_lifetimes"
+test = false
+hint = """让编译器引导你 :)"""
+
+# TESTS
+
+[[exercises]]
+name = "tests1"
+dir = "17_tests"
+hint = """
+`assert!` 是一个需要一个参数的宏。根据参数的值，`assert!` 什么也不做
+（此时测试通过）或者 `assert!` 会 panic（此时测试失败）。
+
+所以试试给 `assert!` 不同的值，看看哪些能编译、哪些通过、哪些失败 :)
+
+如果你想检查 `false`，可以用 `!` 对结果取反，如 `assert!(!…)`。"""
+
+[[exercises]]
+name = "tests2"
+dir = "17_tests"
+hint = """
+`assert_eq!` 是一个接受两个参数并比较它们的宏。试试给它两个相等的值！
+试试给它两个不同的值！试试交换两个参数的位置！"""
+
+[[exercises]]
+name = "tests3"
+dir = "17_tests"
+hint = """
+我们期望 `Rectangle::new` 方法在遇到负值时 panic。
+
+为此，你需要给测试函数添加一个特殊的属性。
+
+参考文档：
+https://doc.rust-lang.org/book/ch11-01-writing-tests.html#checking-for-panics-with-should_panic"""
+
+# STANDARD LIBRARY TYPES
+
+[[exercises]]
+name = "iterators1"
+dir = "18_iterators"
+hint = """
+迭代器遍历集合中的所有元素，但如果元素用完了呢？这里我们应该期望什么？
+如果卡住了，看看 https://doc.rust-lang.org/std/iter/trait.Iterator.html"""
+
+[[exercises]]
+name = "iterators2"
+dir = "18_iterators"
+hint = """
+`capitalize_first`：
+
+变量 `first` 是一个 `char`。它需要被大写化并与 `chars` 中的剩余字符
+组合在一起，以返回正确的 `String`。
+
+`chars` 中的剩余字符可以使用 `as_str` 方法作为字符串切片来查看。
+
+`char` 的文档包含许多有用的方法。
+https://doc.rust-lang.org/std/primitive.char.html
+
+使用 `char::to_uppercase`。它返回一个可以转换为 `String` 的迭代器。
+
+`capitalize_words_vector`：
+
+从切片创建一个迭代器。通过对每个值应用 `capitalize_first` 函数来转换迭代值。
+记得 `collect` 迭代器。
+
+`capitalize_words_string`：
+
+这与前面的解决方案惊人地相似。`collect` 非常强大和通用。
+Rust 只需要知道期望的类型。"""
+
+[[exercises]]
+name = "iterators3"
+dir = "18_iterators"
+hint = """
+`divide` 函数需要在除数为 0 或无法整除时返回正确的错误。
+
+`division_results` 变量需要被收集到一个集合类型中。
+
+`result_with_list` 函数需要返回一个 `Result`，其中成功情况是整数向量，
+失败情况是 `DivisionError`。
+
+`list_of_results` 函数需要返回一个结果向量。
+
+查看 https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.collect
+了解 `FromIterator` 特征在 `collect()` 中的使用方式。这个特征真的很强大！
+它可以让这个练习的解决方案简单得多。"""
+
+[[exercises]]
+name = "iterators4"
+dir = "18_iterators"
+hint = """
+在命令式语言中，你可能会写一个更新可变变量的 `for` 循环。或者你可能使用
+递归和 match 子句来编写代码。在 Rust 中，你可以采用另一种函数式方法，
+用范围和迭代器优雅地计算阶乘。
+
+看看 `fold` 和 `rfold` 方法！"""
+
+[[exercises]]
+name = "iterators5"
+dir = "18_iterators"
+hint = """
+`std::iter::Iterator` 特征的文档包含许多在这里有用的方法。
+
+`count_collection_iterator` 中的 `collection` 变量是 `HashMap` 的切片。
+它需要转换为迭代器才能使用迭代器方法。
+
+`fold` 方法在 `count_collection_iterator` 函数中可能很有用。
+
+进一步的挑战：查阅 `Iterator` 的文档，找到一个比 `fold` 更紧凑的方法。"""
+
+# SMART POINTERS
+
+[[exercises]]
+name = "box1"
+dir = "19_smart_pointers"
+hint = """
+编译器的信息应该能帮到你：由于在处理递归类型时我们无法存储实际类型的值，
+我们需要存储对其值的引用（指针）。
+
+因此，我们应该把 `List` 放在 `Box` 里面。书中更多细节：
+https://doc.rust-lang.org/book/ch15-01-box.html#enabling-recursive-types-with-boxes
+
+创建空列表应该很简单（提示：看看测试代码）。
+
+对于非空列表，记住我们要使用 `Cons` 列表构建器。
+虽然当前列表是整数类型（`i32`）的，但你可以随意修改定义并尝试其他类型！"""
+
+[[exercises]]
+name = "rc1"
+dir = "19_smart_pointers"
+hint = """
+这是一个使用 `Rc<T>` 类型的简单练习。每个 `Planet` 拥有 `Sun` 的所有权，
+并使用 `Rc::clone()` 来增加 `Sun` 的引用计数。
+
+使用 `drop()` 将各个 `Planet` 移出作用域后，引用计数会减少。
+
+最终，`Sun` 只剩一个引用，就是它自己。
+
+查看更多：https://doc.rust-lang.org/book/ch15-04-rc.html
+
+不幸的是，冥王星已经不再被视为行星了 :("""
+
+[[exercises]]
+name = "arc1"
+dir = "19_smart_pointers"
+test = false
+hint = """
+让 `shared_numbers` 成为 `numbers` 向量的一个 `Arc`。然后，为了避免创建 `numbers` 的副本，
+你需要在循环内部创建 `child_numbers`，但仍在主线程中。
+
+`child_numbers` 应该是 `numbers` 的 `Arc` 的克隆，而不是 numbers 的线程本地副本。
+
+如果你理解了底层概念，这是一个简单的练习。但如果觉得太难，
+考虑阅读书中第 16 章的全部内容：
+https://doc.rust-lang.org/book/ch16-00-concurrency.html"""
+
+[[exercises]]
+name = "cow1"
+dir = "19_smart_pointers"
+hint = """
+如果 `Cow` 已经拥有数据，当调用 `to_mut()` 时就不需要克隆它。
+
+查看 `Cow` 类型的文档：
+https://doc.rust-lang.org/std/borrow/enum.Cow.html"""
+
+# THREADS
+
+[[exercises]]
+name = "threads1"
+dir = "20_threads"
+test = false
+hint = """
+`JoinHandle` 是从生成的线程返回的结构体：
+https://doc.rust-lang.org/std/thread/fn.spawn.html
+
+多线程应用程序的一个挑战是主线程可能在生成的线程完成之前就结束了。
+https://doc.rust-lang.org/book/ch16-01-threads.html#waiting-for-all-threads-to-finish-using-join-handles
+
+使用 `JoinHandle` 来等待每个线程完成并收集它们的结果。
+
+https://doc.rust-lang.org/std/thread/struct.JoinHandle.html"""
+
+[[exercises]]
+name = "threads2"
+dir = "20_threads"
+test = false
+hint = """
+`Arc` 是原子引用计数指针，允许安全地共享访问**不可变**数据。
+但我们想要*修改* `jobs_done` 的数量，所以我们还需要使用另一种类型，
+它一次只允许一个线程修改数据。看看书的这一节：
+https://doc.rust-lang.org/book/ch16-03-shared-state.html#atomic-reference-counting-with-arct
+
+继续阅读如果你想要更多提示 :)
+
+你现在是否在 `main` 开头有了一个 `Arc<Mutex<JobStatus>>`？像这样：
+```
+let status = Arc::new(Mutex::new(JobStatus { jobs_done: 0 }));
+```
+
+类似于书中以下示例的代码：
+https://doc.rust-lang.org/book/ch16-03-shared-state.html#sharing-a-mutext-between-multiple-threads"""
+
+[[exercises]]
+name = "threads3"
+dir = "20_threads"
+hint = """
+另一种处理线程间并发的方式是使用 `mpsc`（多生产者，单消费者）通道来通信。
+
+有了发送端和接收端，就可以在一个线程中发送值，在另一个线程中接收。
+
+通过使用 `clone()` 创建原始发送端的副本，可以实现多个生产者。
+
+书中相关章节：
+https://doc.rust-lang.org/book/ch16-02-message-passing.html"""
+
+# MACROS
+
+[[exercises]]
+name = "macros1"
+dir = "21_macros"
+test = false
+hint = """
+当你调用宏时，与调用普通函数相比，你需要添加一些特殊的东西。"""
+
+[[exercises]]
+name = "macros2"
+dir = "21_macros"
+test = false
+hint = """
+宏不太遵循 Rust 其他部分的规则，特别是关于什么东西在哪里可用的规则。
+
+与 Rust 中的其他东西不同，「你在哪里定义宏」和「你在哪里使用它」的顺序
+实际上是有关系的。"""
+
+[[exercises]]
+name = "macros3"
+dir = "21_macros"
+test = false
+hint = """
+要在模块外部使用宏，你需要对模块做一些特殊处理，将宏提升到其父模块中。"""
+
+[[exercises]]
+name = "macros4"
+dir = "21_macros"
+test = false
+hint = """
+你只需要添加一个字符就能让这个编译通过。
+
+宏的写法要求在每个「宏分支」之间有某种分隔符，以便区分它们。
+
+这就是我们这里所有的宏练习了，但这只是 Rust 宏能力的皮毛。
+如果想更深入地了解，可以阅读「Rust 宏小书」：
+https://veykril.github.io/tlborm/"""
+
+#  CLIPPY
+
+[[exercises]]
+name = "clippy1"
+dir = "22_clippy"
+test = false
+strict_clippy = true
+hint = """
+Rust 在标准库中存储了一些长精度或无限精度数学常数的最高精度版本：
+https://doc.rust-lang.org/stable/std/f32/consts/index.html
+
+我们可能会想使用自己的近似值来表示某些数学常数，但 clippy 会将这些
+不精确的数学常数识别为潜在错误的来源。
+
+查看编译输出中 Clippy 警告的建议，使用 `std::f32::consts` 中
+适当的替代常量。"""
+
+[[exercises]]
+name = "clippy2"
+dir = "22_clippy"
+test = false
+strict_clippy = true
+hint = """
+对 `Option` 值使用 `for` 循环不如用 `if-let` 语句表达得清楚。
+
+虽然解决这个练习不需要，但如果你对遍历 `Option` 什么时候有用感兴趣，
+可以阅读文档中的以下部分：
+https://doc.rust-lang.org/std/option/#iterating-over-option"""
+
+[[exercises]]
+name = "clippy3"
+dir = "22_clippy"
+test = false
+strict_clippy = true
+hint = "这次没有提示！"
+
+# TYPE CONVERSIONS
+
+[[exercises]]
+name = "using_as"
+dir = "23_conversions"
+hint = """
+使用 `as` 运算符将 `average` 函数最后一行中的一个操作数转换为期望的返回类型。"""
+
+[[exercises]]
+name = "from_into"
+dir = "23_conversions"
+hint = """
+按照 `From` 实现之前提供的步骤操作。"""
+
+[[exercises]]
+name = "from_str"
+dir = "23_conversions"
+hint = """
+`FromStr` 的实现应该在字符串有效时返回一个包含 `Person` 对象的 `Ok`，
+在字符串无效时返回一个 `Err`。
+
+这几乎和之前的 `from_into` 练习一样，但返回错误而不是回退到默认值。
+
+另一个提示：你可以使用 `Result` 的 `map_err` 方法配合函数或闭包
+来包装 `parse::<u8>` 的错误。
+
+又一个提示：如果你想在解决方案中使用 `?` 运算符来传播错误，可以看看
+https://doc.rust-lang.org/stable/rust-by-example/error/multiple_error_types/reenter_question_mark.html"""
+
+[[exercises]]
+name = "try_from_into"
+dir = "23_conversions"
+hint = """
+标准库中是否有一个 `TryFrom` 的实现，既能完成所需的整数转换，又能检查输入的范围？
+
+挑战：你能让 `TryFrom` 实现对多种整数类型都是泛型的吗？"""
+
+[[exercises]]
+name = "as_ref_mut"
+dir = "23_conversions"
+hint = """
+给函数添加 `AsRef<str>` 或 `AsMut<u32>` 作为特征约束。"""
