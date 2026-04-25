@@ -31,16 +31,19 @@
 git clone https://github.com/post7794/rustlings-cn.git
 cd rustlings-cn
 
-# 编译
-cargo build --release
+# 编译并安装到系统路径
+cargo install --path .
 
-# 初始化练习目录
-./target/release/rustlings init
+# 在一个新的目录中初始化练习
+mkdir ~/rustlings && cd ~/rustlings
+rustlings init
 
-# 进入练习目录并开始
+# 开始练习
 cd rustlings
-../target/release/rustlings
+rustlings
 ```
+
+> **注意**：不要在克隆的仓库目录内运行 `rustlings init`，请在一个单独的空目录中执行初始化。
 
 ### 交互操作
 
