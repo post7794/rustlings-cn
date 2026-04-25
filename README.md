@@ -23,6 +23,7 @@
 
 - [Rust](https://www.rust-lang.org/tools/install)（rustup）
 - Cargo
+- C 编译器（`gcc`）—— Arch: `pacman -S gcc`，Ubuntu/Debian: `apt install build-essential`
 
 ### 安装步骤
 
